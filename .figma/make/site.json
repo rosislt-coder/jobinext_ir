@@ -1,0 +1,11 @@
+{
+  "title": "jobinext",
+  "description": "Helps university students turn their expertise and business ideas into income through guided learning, tailored opportunities, mentorship, and progress tracking.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

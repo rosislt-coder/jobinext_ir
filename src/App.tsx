@@ -331,7 +331,7 @@ function Logo({ onClick }: { onClick: () => void }) {
 }
 
 function Header({ page, navigate }: { page: Page; navigate: (page: Page) => void }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const links: { id: Page; label: string; icon: typeof Compass; detail: string }[] = [
     { id: "home", label: "خانه", icon: Building2, detail: "صفحه اصلی" },
     { id: "guide", label: "راهنما", icon: CircleHelp, detail: "از اینجا شروع کنید" },
@@ -343,13 +343,14 @@ function Header({ page, navigate }: { page: Page; navigate: (page: Page) => void
   ];
   const go = (id: Page) => {
     navigate(id);
-    setOpen(false);
+
   };
   return (
     <header className="header">
-      <div className="container header-inner">
-        <Logo onClick={() => go("home")} />
-        <nav aria-label="منوی اصلی" style={{display: open ? "flex" : "none", position:"absolute", top:"100%", right:16, width:"min(340px, calc(100vw - 32px))", maxHeight:"75vh", overflowY:"auto", flexDirection:"column", gap:6, background:"#fff", padding:16, border:"1px solid #e2e8f0", borderRadius:20, boxShadow:"0 20px 60px #0f172a26", zIndex:100}}><div style={{padding:"8px 12px 12px",borderBottom:"1px solid #e2e8f0",color:"#334155"}}><strong>منوی Jobinext</strong><small style={{display:"block",marginTop:4}}>مسیر رشد و یادگیری شما</small></div>
+      <div className="container header-inner" style={{position:"relative",display:"flex",justifyContent:"space-between",direction:"rtl"}}>
+        <div style={{display:"flex",alignItems:"center",gap:"clamp(16px, 5vw, 72px)"}}><Logo onClick={() => go("home")} />
+        <button className="menu-button" style={{display:"flex",alignItems:"center",justifyContent:"center",width:56,height:56,borderRadius:16,background:"#e8f5ef",color:"#08734c",border:"1px solid #ccebdd"}} aria-expanded={open} aria-controls="jobinext-navigation" onClick={() => setOpen(!open)} aria-label="منو"><span style={{fontSize:46,lineHeight:1,fontWeight:700}}>⋯</span></button></div>
+        <nav id="jobinext-navigation" aria-label="منوی اصلی" style={{display: open ? "flex" : "none", position:"absolute", top:"100%", right:0, width:"min(300px, calc(100vw - 24px))", maxHeight:"calc(100dvh - 100px)", overflowY:"auto", flexDirection:"column", gap:6, background:"#fff", padding:16, border:"1px solid #e2e8f0", borderRadius:"0 0 0 20px", boxShadow:"0 20px 60px #0f172a26", zIndex:100}}><div style={{padding:"8px 12px 12px",borderBottom:"1px solid #e2e8f0",color:"#334155"}}><strong>منوی Jobinext</strong><small style={{display:"block",marginTop:4}}>مسیر رشد و یادگیری شما</small></div>
           {links.map((link) => (
             <button
               key={link.id}
@@ -366,9 +367,6 @@ function Header({ page, navigate }: { page: Page; navigate: (page: Page) => void
         </nav>
         <button className="button primary desktop-cta" onClick={() => go("access")}>
           ثبت‌نام <ArrowLeft size={17} />
-        </button>
-        <button className="menu-button" style={{display:"flex"}} aria-expanded={open} onClick={() => setOpen(!open)} aria-label="منو">
-          {open ? <X /> : <span style={{fontSize:28}}>⋯</span>}
         </button>
       </div>
     </header>

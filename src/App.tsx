@@ -71,7 +71,8 @@ type Page =
   | "onboarding"
   | "access"
   | "experiences"
-  | "experience";
+  | "experience"
+  | "guide";
 
 type ExperienceId =
   | "partnership"
@@ -332,6 +333,8 @@ function Logo({ onClick }: { onClick: () => void }) {
 function Header({ page, navigate }: { page: Page; navigate: (page: Page) => void }) {
   const [open, setOpen] = useState(false);
   const links: { id: Page; label: string }[] = [
+    { id: "home", label: "خانه" },
+    { id: "guide", label: "راهنما" },
     { id: "roadmap", label: "نقشه راه" },
     { id: "packages", label: "پکیج‌ها" },
     { id: "experiences", label: "داشبوردها" },
@@ -346,7 +349,7 @@ function Header({ page, navigate }: { page: Page; navigate: (page: Page) => void
     <header className="header">
       <div className="container header-inner">
         <Logo onClick={() => go("home")} />
-        <nav className={open ? "nav open" : "nav"}>
+        <nav style={{display: open ? "flex" : "none", position: "absolute", top: "100%", right: 0, left: 0, flexDirection: "row", flexWrap: "wrap", justifyContent: "center", background: "#fff", padding: 16, boxShadow: "0 8px 20px #0002", zIndex: 100}}>
           {links.map((link) => (
             <button
               key={link.id}
@@ -363,8 +366,8 @@ function Header({ page, navigate }: { page: Page; navigate: (page: Page) => void
         <button className="button primary desktop-cta" onClick={() => go("access")}>
           ثبت‌نام <ArrowLeft size={17} />
         </button>
-        <button className="menu-button" onClick={() => setOpen(!open)} aria-label="منو">
-          {open ? <X /> : <Menu />}
+        <button className="menu-button" style={{display:"flex"}} aria-expanded={open} onClick={() => setOpen(!open)} aria-label="منو">
+          {open ? <X /> : <span style={{fontSize:28}}>⋯</span>}
         </button>
       </div>
     </header>
@@ -2457,6 +2460,23 @@ function ExperienceDashboard({ id, back }: { id: ExperienceId; back: () => void 
   );
 }
 
+
+function Guide({navigate}: {navigate:(page:Page)=>void}) {
+ const sections: {id:Page; title:string; detail:string}[] = [
+ {id:"home",title:"خانه",detail:"برای شروع و مشاهده خدمات و مسیرهای اصلی به خانه مراجعه کنید."},
+ {id:"roadmap",title:"نقشه راه",detail:"برای یادگیری گام‌به‌گام و اجرای تمرین‌ها، دوره ۱۰۰ مرحله‌ای را تهیه کنید."},
+ {id:"packages",title:"پکیج‌ها",detail:"برای مقایسه خدمات و انتخاب بسته متناسب با نیازتان."},
+ {id:"experiences",title:"داشبوردها",detail:"برای استفاده از ابزارهای رشد، ارتباطات و امکانات تخصصی."},
+ {id:"articles",title:"مقالات آموزشی",detail:"برای مطالعه و افزایش دانش در هر زمان."},
+ {id:"profile",title:"پروفایل",detail:"برای مشاهده و به‌روزرسانی اطلاعات حرفه‌ای خود."}];
+ return <main className="container" style={{padding:"48px 16px"}}><h2>راهنمای شروع Jobinext</h2><p>پس از تکمیل پروفایل، از خانه شروع کنید و بر اساس هدف خود بخش مناسب را انتخاب کنید. منوی سه نقطه همیشه در دسترس شماست.</p><div style={{display:"grid",gap:16,gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",margin:"24px 0"}}>{sections.map(x=><section key={x.id} style={{border:"1px solid #ddd",borderRadius:16,padding:20}}><h3>{x.title}</h3><p>{x.detail}</p><button className="button primary" onClick={()=>navigate(x.id)}>ورود به بخش</button></section>)}</div><button className="button primary" onClick={()=>navigate("home")}>شروع از خانه</button></main>;
+}
+function CoursePurchase(){
+ const [plan,setPlan]=useState(0);
+ const money=(n:number)=>n.toLocaleString("fa-IR")+" تومان";
+ return <main className="container" style={{padding:"48px 16px",maxWidth:800}}><LockKeyhole size={36}/><h2>سفر ۱۰۰ مرحله‌ای از مهارت تا کسب‌وکار</h2><p>دسترسی به دوره پس از تأیید پرداخت در حساب کاربری فعال می‌شود.</p><h3>قیمت کل: {money(200000000)}</h3><fieldset style={{display:"grid",gap:12,margin:"24px 0",padding:16,border:"1px solid #ddd",borderRadius:12}}><legend>روش پرداخت</legend>{[0,6,12].map(n=><label key={n}><input type="radio" name="plan" checked={plan===n} onChange={()=>setPlan(n)}/> {n===0?"نقدی":n.toLocaleString("fa-IR")+" ماهه بدون سود"}</label>)}</fieldset><p>پرداخت اولیه: {money(plan===0?200000000:50000000)}</p>{plan>0&&<><p>مبلغ هر قسط: {money(150000000/plan)}</p><p>دسترسی پس از تأیید پیش‌پرداخت فعال می‌شود؛ اقساط معوق می‌توانند موجب محدودیت دسترسی شوند.</p></>}<button className="button primary" disabled>پرداخت آنلاین (در انتظار اتصال درگاه)</button><p role="status">درگاه بانکی هنوز فعال نیست. در این نسخه هیچ وجهی دریافت نمی‌شود.</p></main>;
+}
+
 function App() {
   const [page, setPage] = useState<Page>("home");
   const [selectedPackage, setSelectedPackage] = useState("نقره‌ای");
@@ -2488,7 +2508,8 @@ function App() {
       <Header page={page} navigate={navigate} />
       {page === "home" && <Home navigate={navigate} />}
       {page === "packages" && <Packages selectPackage={selectPackage} />}
-      {page === "roadmap" && <Roadmap />}
+      {page === "roadmap" && <CoursePurchase />}
+      {page === "guide" && <Guide navigate={navigate} />}
       {page === "ideas" && <Ideas />}
       {page === "dashboard" && <Dashboard selectedPackage={selectedPackage} />}
       {page === "mentoring" && <MentoringDashboard />}
@@ -2510,7 +2531,7 @@ function App() {
         <Onboarding
           profile={profile}
           setProfile={setProfile}
-          onComplete={() => navigate("profile")}
+          onComplete={() => navigate("guide")}
         />
       )}
       {toast && (

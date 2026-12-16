@@ -332,14 +332,14 @@ function Logo({ onClick }: { onClick: () => void }) {
 
 function Header({ page, navigate }: { page: Page; navigate: (page: Page) => void }) {
   const [open, setOpen] = useState(false);
-  const links: { id: Page; label: string }[] = [
-    { id: "home", label: "خانه" },
-    { id: "guide", label: "راهنما" },
-    { id: "roadmap", label: "نقشه راه" },
-    { id: "packages", label: "پکیج‌ها" },
-    { id: "experiences", label: "داشبوردها" },
-    { id: "articles", label: "مقالات آموزشی" },
-    { id: "profile", label: "پروفایل" },
+  const links: { id: Page; label: string; icon: typeof Compass; detail: string }[] = [
+    { id: "home", label: "خانه", icon: Building2, detail: "صفحه اصلی" },
+    { id: "guide", label: "راهنما", icon: CircleHelp, detail: "از اینجا شروع کنید" },
+    { id: "roadmap", label: "نقشه راه", icon: Compass, detail: "سفر ۱۰۰ مرحله‌ای" },
+    { id: "packages", label: "پکیج‌ها", icon: BriefcaseBusiness, detail: "خدمات و دوره‌ها" },
+    { id: "experiences", label: "داشبوردها", icon: BarChart3, detail: "ابزارهای رشد" },
+    { id: "articles", label: "مقالات آموزشی", icon: BookOpen, detail: "یادگیری و مطالعه" },
+    { id: "profile", label: "پروفایل", icon: UserRound, detail: "حساب کاربری" },
   ];
   const go = (id: Page) => {
     navigate(id);
@@ -349,17 +349,18 @@ function Header({ page, navigate }: { page: Page; navigate: (page: Page) => void
     <header className="header">
       <div className="container header-inner">
         <Logo onClick={() => go("home")} />
-        <nav style={{display: open ? "flex" : "none", position: "absolute", top: "100%", right: 0, left: 0, flexDirection: "row", flexWrap: "wrap", justifyContent: "center", background: "#fff", padding: 16, boxShadow: "0 8px 20px #0002", zIndex: 100}}>
+        <nav aria-label="منوی اصلی" style={{display: open ? "flex" : "none", position:"absolute", top:"100%", right:16, width:"min(340px, calc(100vw - 32px))", maxHeight:"75vh", overflowY:"auto", flexDirection:"column", gap:6, background:"#fff", padding:16, border:"1px solid #e2e8f0", borderRadius:20, boxShadow:"0 20px 60px #0f172a26", zIndex:100}}><div style={{padding:"8px 12px 12px",borderBottom:"1px solid #e2e8f0",color:"#334155"}}><strong>منوی Jobinext</strong><small style={{display:"block",marginTop:4}}>مسیر رشد و یادگیری شما</small></div>
           {links.map((link) => (
             <button
               key={link.id}
-              className={page === link.id ? "nav-link active" : "nav-link"}
+              aria-current={page === link.id ? "page" : undefined}
+              style={{display:"flex",alignItems:"center",gap:12,textAlign:"right",width:"100%",padding:"12px",border:0,borderRadius:12,cursor:"pointer",background:page===link.id?"#e8f5ef":"transparent",color:page===link.id?"#08734c":"#334155"}}
               onClick={() => go(link.id)}
             >
-              {link.label}
+              <span style={{display:"grid",placeItems:"center",width:40,height:40,borderRadius:12,background:"#f1f5f9",flexShrink:0}}><link.icon size={21}/></span><span style={{flex:1}}><strong style={{display:"block"}}>{link.label}</strong><small style={{display:"block",opacity:.75,marginTop:4}}>{link.detail}</small></span><ChevronLeft size={17}/>
             </button>
           ))}
-          <button className="button primary mobile-cta" onClick={() => go("access")}>
+          <button className="button primary" onClick={() => go("access")}>
             ثبت‌نام <ArrowLeft size={17} />
           </button>
         </nav>

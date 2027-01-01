@@ -2542,4 +2542,6 @@ function App() {
   );
 }
 
-export default App;
+// Keep the existing site separate until real authentication is connected.
+export { App as SitePreview };
+export { default } from "./AuthScreen";
